@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane prefHeight="599.0" prefWidth="503.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.socketsinterfaz.HelloController">
+   <children>
+      <Pane fx:id="panelChat" disable="true" prefHeight="599.0" prefWidth="503.0" visible="false">
+         <children>
+            <TextArea fx:id="ventanaChat" editable="false" layoutX="16.0" layoutY="25.0" prefHeight="498.0" prefWidth="471.0" styleClass="chat" stylesheets="@style.css" />
+            <TextField fx:id="contenedorMensaje" layoutX="17.0" layoutY="523.0" prefHeight="50.0" prefWidth="300.0" promptText="Mensaje..." styleClass="chat" stylesheets="@style.css" />
+            <Button fx:id="botonEnviar" layoutX="316.0" layoutY="523.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="171.0" styleClass="botonEnviar" stylesheets="@style.css" text="Enviar" />
+            <Button fx:id="botonDesconectar" layoutX="349.0" layoutY="38.0" mnemonicParsing="false" prefHeight="33.0" prefWidth="123.0" styleClass="botonConexion" stylesheets="@style.css" text="Desconectar" />
+         </children>
+      </Pane>
+      <Pane fx:id="panelConexion" layoutX="12.0" layoutY="19.0" prefHeight="558.0" prefWidth="478.0" styleClass="chat" stylesheets="@style.css">
+         <children>
+            <Text fill="#8058b2" layoutX="83.0" layoutY="106.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CHAT GRUPAL" textAlignment="CENTER">
+               <font>
+                  <Font name="Arial Bold" size="43.0" />
+               </font>
+            </Text>
+            <Text layoutX="78.0" layoutY="179.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Binvenido/a al chat grupal, escoge un nombre de usuario para comenzar!" textAlignment="CENTER" wrappingWidth="320.5389099121094">
+               <font>
+                  <Font size="21.0" />
+               </font>
+            </Text>
+            <TextField fx:id="contenedorNombreUsuario" layoutX="101.0" layoutY="292.0" prefHeight="64.0" prefWidth="276.0" promptText="Nombre de usuario" styleClass="botonConexion" stylesheets="@style.css">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </TextField>
+            <Button fx:id="botonConexion" layoutX="163.0" layoutY="407.0" mnemonicParsing="false" prefHeight="45.0" prefWidth="150.0" styleClass="botonEnviar" stylesheets="@style.css" text="Conectar">
+               <font>
+                  <Font size="23.0" />
+               </font>
+            </Button>
+         </children>
+      </Pane>
+   </children>
+</AnchorPane>

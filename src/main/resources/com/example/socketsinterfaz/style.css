@@ -1,0 +1,23 @@
+.chat {
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-border-color: #8058b2;
+}
+
+.botonEnviar {
+    -fx-border-color: #8058b2;
+    -fx-border-radius: 5px;
+    -fx-background-color: #b087e3;
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-cursor: pointer;
+}
+
+.botonConexion {
+    -fx-border-color: #8058b2;
+    -fx-background-color: null;
+    -fx-border-radius: 5px;
+    -fx-text-fill: black;
+    -fx-font-size: 15px;
+    -fx-cursor: pointer;
+}
