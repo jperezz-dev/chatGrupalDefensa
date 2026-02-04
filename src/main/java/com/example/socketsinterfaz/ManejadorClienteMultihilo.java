@@ -2,6 +2,7 @@ package com.example.socketsinterfaz;
 
 import java.io.*;
 import java.net.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 import javafx.application.Platform;
 
@@ -24,6 +25,7 @@ public class ManejadorClienteMultihilo implements Runnable {
             this.nombreUsuario = entrada.readLine();
 
             EchoServerMultihilo.clientes.add(salida);
+            EchoServerMultihilo.listadoClientes.add(nombreUsuario);
 
             salida.println("¡Bienvenido! " + nombreUsuario + "!");
             Platform.runLater(() -> System.out.println(nombreUsuario + " conectado!\n"));
@@ -37,7 +39,28 @@ public class ManejadorClienteMultihilo implements Runnable {
                 for (PrintWriter cliente : EchoServerMultihilo.clientes) {
                     cliente.println("[" + nombreUsuario + "] " + msgFinal);
                 }
-                // if (mensaje.equalsIgnoreCase("salir")) break; // Innecsario por boton desconectar
+
+                if (msgFinal.equals("/roll")) {
+                    int tiradaDado = (int) (Math.random() * 6 + 1);
+                    String mensajeRoll = nombreUsuario + " ha lanzado un dado y ha salido " + tiradaDado;
+
+                    for (PrintWriter cliente : EchoServerMultihilo.clientes) {
+                        cliente.println(mensajeRoll);
+                    }
+                }
+
+                if (msgFinal.contains("/nick")) {
+                    String nombreCambiar = msgFinal.trim().substring(6,msgFinal.length());
+                    if (!EchoServerMultihilo.listadoClientes.contains(nombreCambiar)) {
+                        EchoServerMultihilo.listadoClientes.remove(nombreUsuario);
+                        this.nombreUsuario = nombreCambiar;
+                        EchoServerMultihilo.listadoClientes.add(nombreUsuario);
+                        salida.println("Te has cambiado el nombre a " + nombreCambiar);
+                    }
+                    else {
+                        salida.println("El nombre está en uso.");
+                    }
+                }
             }
         } catch (IOException e) {
             Platform.runLater(() -> System.out.println("Error " + nombreUsuario + "\n"));

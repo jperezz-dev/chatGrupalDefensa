@@ -4,14 +4,13 @@ import java.io.*;
 import java.net.*;
 import java.util.ArrayList;
 import java.util.concurrent.*;
-import java.util.concurrent.atomic.AtomicInteger;
 
 public class EchoServerMultihilo {
     private static final int PUERTO = 8080;
     private static final int MAX_CLIENTES = 10; // Máximo de clientes concurrentes
-    private static final AtomicInteger clientesConectados = new AtomicInteger(0);
     public static final ArrayList<PrintWriter> clientes = new ArrayList<>(); // Listado de clientes conectos
     private final HelloController controller;
+    public static final ArrayList<String> listadoClientes = new ArrayList<>();
 
     public EchoServerMultihilo(HelloController controller) {
         this.controller = controller;

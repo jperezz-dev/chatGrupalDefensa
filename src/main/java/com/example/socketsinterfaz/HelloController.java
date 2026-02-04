@@ -5,6 +5,14 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 
+// /kick -> Expulsar miembro - 0.5 puntos - HECHO
+// /roll -> Numero al azar - 1.5 puntos HECHO
+// /shout -> Grito con texto resalto - 1.5 puntos
+// /list -> Mostrar usuarios - 2 puntos - HECHO
+// /clear -> Borrar todos los chats - 2.5 puntos - HECHO
+// /nick -> Cambiar nombre ( Comprobar nombre esta libre ) - 3 puntos - HECHO
+// /dm -> Enviar mensaje privado - 3 puntos - HECHO
+
 import java.io.IOException;
 
 public class HelloController {
